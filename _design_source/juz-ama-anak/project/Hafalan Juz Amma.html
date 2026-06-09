@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hafalan Juz Amma — Prototype</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+  body {
+    background: #2a1d12;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255,167,90,0.45) 0%, transparent 45%),
+      radial-gradient(circle at 82% 78%, rgba(180,123,255,0.45) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(255,201,60,0.25) 0%, transparent 60%);
+    font-family: "Nunito", system-ui, sans-serif;
+    overflow: hidden;
+    color: #3D2C1E;
+  }
+  button { font-family: inherit; }
+
+  /* Animations */
+  @keyframes mascotFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes mascotBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes sparkleTwinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.7) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(180deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes confettiFall {
+    from {
+      transform: translateY(-30px) rotate(var(--rot, 0deg));
+      opacity: 1;
+    }
+    to {
+      transform: translateY(110vh) translateX(var(--sway, 30px)) rotate(calc(var(--rot, 0deg) + 720deg));
+      opacity: 0.4;
+    }
+  }
+  @keyframes cloudDrift {
+    from { transform: translateX(0); }
+    to { transform: translateX(140vw); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Scrollbars hidden inside the device */
+  #root ::-webkit-scrollbar { width: 0; height: 0; }
+  #root * { scrollbar-width: none; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Data + tokens (plain JS) -->
+  <script src="tokens.js"></script>
+  <script src="data.js"></script>
+
+  <!-- Mascot + UI + Screens (Babel JSX) -->
+  <script type="text/babel" src="mascot.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="screens-core.jsx"></script>
+  <script type="text/babel" src="screens-quran.jsx"></script>
+  <script type="text/babel" src="screens-fun.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

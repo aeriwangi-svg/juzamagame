@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  just_audio's LockCachingAudioSource runs a tiny HTTP proxy on 127.0.0.1
+  to stream-while-cache the downloaded MP3 to ExoPlayer. Android 9+ blocks
+  cleartext HTTP by default, including to localhost, so we allow it only
+  for 127.0.0.1. All other traffic still requires HTTPS.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

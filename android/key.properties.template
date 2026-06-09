@@ -1,0 +1,15 @@
+# Copy this file to `key.properties` (next to gradle.properties) and fill in
+# the keystore details to sign release builds for the Play Store.
+#
+# Create the keystore once with:
+#   keytool -genkey -v -keystore $HOME/juz-amma-upload.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 \
+#     -alias juz-amma
+#
+# Then point `storeFile` at the resulting file. Never commit `key.properties`
+# or the .jks file to source control.
+
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=juz-amma
+storeFile=/absolute/path/to/juz-amma-upload.jks
